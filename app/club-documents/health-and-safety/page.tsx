@@ -5,7 +5,7 @@ import { healthAndSafetyPageQuery } from '@/sanity/queries'
 import PortableText from '@/components/PortableText'
 
 export const metadata: Metadata = { title: 'Health & Safety' }
-export const revalidate = 3600
+export const revalidate = 300
 
 export default async function HealthAndSafetyPage() {
   const page = await client.fetch<Record<string, any>>(healthAndSafetyPageQuery)

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 import PortableText from '@/components/PortableText'
 import { ArrowRight } from 'lucide-react'
 
-export const revalidate = 3600
+export const revalidate = 300
 
 export default async function HomePage() {
   const page = await client.fetch<Record<string, any>>(homePageQuery)

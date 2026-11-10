@@ -3,7 +3,7 @@ import { client } from '@/sanity/client'
 import { trainingMatrixPageQuery } from '@/sanity/queries'
 
 export const metadata: Metadata = { title: 'Training Matrix' }
-export const revalidate = 3600
+export const revalidate = 300
 
 type PacingGroup = {
   group: string
