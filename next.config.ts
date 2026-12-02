@@ -3,6 +3,12 @@ import type { NextConfig } from 'next'
 const config: NextConfig = {
   async redirects() {
     return [
+      // Club Championships moved under Club Competitions
+      {
+        source: '/races/championships',
+        destination: '/club-competitions/championships',
+        permanent: true,
+      },
       // Legacy URL: club constitution
       {
         source: '/members-section/club-constitution',

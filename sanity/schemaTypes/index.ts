@@ -13,6 +13,8 @@ import { trainingMatrixPage } from './trainingMatrixPage'
 import { coachesPage } from './coachesPage'
 import { racesPage } from './racesPage'
 import { clubChampionshipsPage } from './clubChampionshipsPage'
+import { parkrunLeaguePage } from './parkrunLeaguePage'
+import { galleryPage } from './galleryPage'
 import { pecoPage } from './pecoPage'
 import { relaysPage } from './relaysPage'
 import { yorkshireVetsPage } from './yorkshireVetsPage'
@@ -46,6 +48,8 @@ export const schemaTypes = [
   coachesPage,
   racesPage,
   clubChampionshipsPage,
+  parkrunLeaguePage,
+  galleryPage,
   pecoPage,
   relaysPage,
   yorkshireVetsPage,

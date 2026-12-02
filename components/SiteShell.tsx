@@ -7,9 +7,10 @@ interface Props {
   children: React.ReactNode
   footer: React.ReactNode
   logoUrl: string | null
+  horseUrl: string | null
 }
 
-export default function SiteShell({ children, footer, logoUrl }: Props) {
+export default function SiteShell({ children, footer, logoUrl, horseUrl }: Props) {
   const pathname = usePathname()
 
   if (pathname.startsWith('/studio')) {
@@ -18,7 +19,7 @@ export default function SiteShell({ children, footer, logoUrl }: Props) {
 
   return (
     <>
-      <Navigation logoUrl={logoUrl} />
+      <Navigation logoUrl={logoUrl} horseUrl={horseUrl} />
       <main>{children}</main>
       {footer}
     </>

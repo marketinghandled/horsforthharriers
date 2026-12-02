@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { client } from '@/sanity/client'
 import { couchTo5kPageQuery } from '@/sanity/queries'
+import Image from 'next/image'
+import { urlFor } from '@/sanity/image'
 
 export const metadata: Metadata = {
   title: 'Couch to 5K',
@@ -28,6 +30,10 @@ export default async function CouchTo5KPage() {
   const meetingTime = page?.meetingTime ?? 'Tuesdays at 7pm'
 
   const meetingLines = meetingAddress.split('\n').filter(Boolean)
+  const graduatesHeading = page?.graduatesHeading ?? 'Our Latest Graduates'
+  const graduatesText: string | null = page?.graduatesText ?? null
+  const graduatesPhotos: { asset?: object; caption?: string; alt?: string }[] =
+    (page?.graduatesPhotos ?? []).filter((p: { asset?: object }) => p?.asset)
 
   return (
     <>
@@ -93,6 +99,32 @@ export default async function CouchTo5KPage() {
           </div>
         </div>
       </section>
+
+      {graduatesPhotos.length > 0 && (
+        <section className="py-16 bg-brand-light border-t border-brand-blue/20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <span className="text-brand-blue font-semibold text-xs uppercase tracking-widest">Graduation</span>
+            <h2 className="mt-2 text-3xl font-bold text-gray-900">{graduatesHeading}</h2>
+            {graduatesText && <p className="mt-3 text-gray-600 max-w-2xl">{graduatesText}</p>}
+            <div className={`mt-8 grid gap-6 ${graduatesPhotos.length === 1 ? 'max-w-3xl' : 'sm:grid-cols-2'} ${graduatesPhotos.length >= 3 ? 'lg:grid-cols-3' : ''}`}>
+              {graduatesPhotos.map((photo, i) => (
+                <figure key={i} className="bg-white border border-brand-blue/20">
+                  <Image
+                    src={urlFor(photo).width(1200).height(800).fit('crop').url()}
+                    alt={photo.alt ?? photo.caption ?? 'Couch to 5K graduates'}
+                    width={1200}
+                    height={800}
+                    className="w-full h-auto block"
+                  />
+                  {photo.caption && (
+                    <figcaption className="px-4 py-3 text-sm text-gray-600">{photo.caption}</figcaption>
+                  )}
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </>
   )
 }

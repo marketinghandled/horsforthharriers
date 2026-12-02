@@ -16,9 +16,10 @@ interface HeroSectionProps {
   headline?: string | null
   subtext?: string | null
   imageUrl?: string | null
+  horseUrl?: string | null
 }
 
-export default function HeroSection({ headline, subtext, imageUrl }: HeroSectionProps) {
+export default function HeroSection({ headline, subtext, imageUrl, horseUrl }: HeroSectionProps) {
   const imgRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -56,10 +57,21 @@ export default function HeroSection({ headline, subtext, imageUrl }: HeroSection
 
       {/* Main content */}
       <div className="relative flex-1 flex items-end w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 md:pb-16 pt-16 md:pt-24">
-        <div className="max-w-2xl">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white mb-3 leading-tight">
-            {headline ?? 'Welcome to Horsforth Harriers'}
-          </h1>
+        <div className="max-w-5xl">
+          <div className="flex flex-col items-start sm:flex-row sm:items-center gap-3 sm:gap-6 mb-3">
+            <Image
+              src={horseUrl ?? '/harriers-horse.png'}
+              alt=""
+              width={381}
+              height={422}
+              className="h-16 sm:h-28 lg:h-36 w-auto flex-none drop-shadow-lg"
+              priority
+            />
+            <h1 className="text-[2rem] sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight">
+              {/* Keep the club name together on one line */}
+              {(headline ?? 'Welcome to Horsforth Harriers').replace(/Horsforth\s+Harriers/gi, (m) => m.replace(/\s+/, '\u00A0'))}
+            </h1>
+          </div>
           {subtext && (
             <p className="text-blue-100 text-lg mb-5">{subtext}</p>
           )}

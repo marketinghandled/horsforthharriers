@@ -25,11 +25,12 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const settings = await client.fetch<Record<string, any>>(siteSettingsQuery)
   const logoUrl = settings?.logo ? urlFor(settings.logo).height(160).url() : null
+  const horseUrl = settings?.horseLogo ? urlFor(settings.horseLogo).height(160).url() : null
 
   return (
     <html lang="en">
       <body className="bg-white text-gray-900 antialiased">
-        <SiteShell logoUrl={logoUrl} footer={<Footer />}>{children}</SiteShell>
+        <SiteShell logoUrl={logoUrl} horseUrl={horseUrl} footer={<Footer />}>{children}</SiteShell>
       </body>
     </html>
   )

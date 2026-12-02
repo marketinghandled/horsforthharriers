@@ -1,4 +1,5 @@
 import { defineType, defineField } from 'sanity'
+import { competitionExtraFields, competitionExtraGroups } from './competitionFields'
 
 export const clubChampionshipsPage = defineType({
   name: 'clubChampionshipsPage',
@@ -7,6 +8,7 @@ export const clubChampionshipsPage = defineType({
   groups: [
     { name: 'header', title: 'Page Header' },
     { name: 'body', title: 'Content' },
+    ...competitionExtraGroups,
   ],
   fields: [
     defineField({ name: 'pageHeadline', title: 'Page Headline', type: 'string', group: 'header' }),
@@ -35,6 +37,7 @@ export const clubChampionshipsPage = defineType({
         preview: { select: { title: 'raceName', subtitle: 'monthLabel' } },
       }],
     }),
+    ...competitionExtraFields,
   ],
   preview: { prepare: () => ({ title: 'Club Championships Page' }) },
 })

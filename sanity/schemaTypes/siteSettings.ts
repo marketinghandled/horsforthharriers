@@ -9,6 +9,10 @@ export const siteSettings = defineType({
     defineField({ name: 'tagline', title: 'Tagline', type: 'string' }),
     defineField({ name: 'logo', title: 'Logo', type: 'image' }),
     defineField({
+      name: 'horseLogo', title: 'Horse Logo', type: 'image',
+      description: 'White horse shown next to the logo in the header and footer. Use a white image with a transparent background.',
+    }),
+    defineField({
       name: 'footerDescription', title: 'Footer Description', type: 'text', rows: 2,
       description: 'Short blurb shown in the website footer',
     }),

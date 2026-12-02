@@ -26,6 +26,8 @@ const singletonTypes = new Set([
   'coachesPage',
   'racesPage',
   'clubChampionshipsPage',
+  'parkrunLeaguePage',
+  'galleryPage',
   'pecoPage',
   'relaysPage',
   'yorkshireVetsPage',
@@ -100,7 +102,6 @@ export default defineConfig({
                 S.list()
                   .title('Races')
                   .items([
-                    singleton(S, 'clubChampionshipsPage', 'Club Championships'),
                     singleton(S, 'pecoPage', 'PECO Cross Country'),
                     singleton(S, 'relaysPage', 'Relays'),
                     singleton(S, 'yorkshireVetsPage', 'Yorkshire Vets'),
@@ -108,7 +109,21 @@ export default defineConfig({
                   ])
               ),
             S.divider(),
+            S.listItem()
+              .title('Club Competitions')
+              .id('competitions-group')
+              .child(
+                S.list()
+                  .title('Club Competitions')
+                  .items([
+                    singleton(S, 'clubChampionshipsPage', 'Club Championships'),
+                    singleton(S, 'parkrunLeaguePage', 'parkrun League'),
+                  ])
+              ),
+            S.divider(),
             singleton(S, 'couchTo5kPage', 'Couch to 5K'),
+            S.divider(),
+            singleton(S, 'galleryPage', 'Gallery'),
             S.divider(),
             singleton(S, 'contactPage', 'Contact'),
             S.divider(),

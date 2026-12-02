@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { client } from '@/sanity/client'
-import { homePageQuery } from '@/sanity/queries'
+import { homePageQuery, siteSettingsQuery } from '@/sanity/queries'
 import { urlFor } from '@/sanity/image'
 import HeroSection from '@/components/HeroSection'
 
@@ -15,7 +15,10 @@ import { ArrowRight } from 'lucide-react'
 export const revalidate = 300
 
 export default async function HomePage() {
-  const page = await client.fetch<Record<string, any>>(homePageQuery)
+  const [page, settings] = await Promise.all([
+    client.fetch<Record<string, any>>(homePageQuery),
+    client.fetch<Record<string, any>>(siteSettingsQuery),
+  ])
 
   const welcomeHeadline = page?.welcomeHeadline ?? "North West Leeds' Friendliest Running Club"
   const abcHeadline = page?.abcHeadline ?? 'Volunteer at the Apperley Bridge Canter'
@@ -28,6 +31,7 @@ export default async function HomePage() {
         headline={page?.heroHeadline}
         subtext={page?.heroSubtext}
         imageUrl={page?.heroImage ? urlFor(page.heroImage).width(2400).quality(100).url() : null}
+        horseUrl={settings?.horseLogo ? urlFor(settings.horseLogo).height(300).url() : null}
       />
 
       {/* Welcome + ABC — 50/50 split */}

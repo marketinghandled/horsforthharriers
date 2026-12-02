@@ -1,9 +1,10 @@
 import { groq } from 'next-sanity'
+import { competitionExtraQuery } from './schemaTypes/competitionFields'
 
 // Global
 export const siteSettingsQuery = groq`
   *[_type == "siteSettings"][0] {
-    clubName, tagline, logo, footerDescription, emailFromAddress
+    clubName, tagline, logo, horseLogo, footerDescription, emailFromAddress
   }
 `
 
@@ -169,7 +170,9 @@ export const couchTo5kPageQuery = groq`
     highlights,
     contactEmail,
     nextCourseStart, nextCourseGraduation,
-    meetingName, meetingAddress, meetingTime
+    meetingName, meetingAddress, meetingTime,
+    graduatesHeading, graduatesText,
+    graduatesPhotos[] { asset->{ url }, hotspot, crop, caption, alt }
   }
 `
 
@@ -179,7 +182,29 @@ export const clubChampionshipsPageQuery = groq`
     heroImage { asset->{ url }, hotspot, crop },
     bodyText, keyPoints,
     racesHeading,
-    races[] { monthLabel, dateLabel, raceName, url }
+    races[] { monthLabel, dateLabel, raceName, url },
+    ${competitionExtraQuery}
+  }
+`
+
+export const parkrunLeaguePageQuery = groq`
+  *[_type == "parkrunLeaguePage"][0] {
+    pageHeadline, pageSubheading,
+    heroImage { asset->{ url }, hotspot, crop },
+    bodyText, keyPointsHeading, keyPoints,
+    racesHeading, scheduleNote, scheduleLogo,
+    races[] { monthLabel, dateLabel, raceName, isClubRun, url },
+    ${competitionExtraQuery}
+  }
+`
+
+export const galleryPageQuery = groq`
+  *[_type == "galleryPage"][0] {
+    pageHeadline, pageSubheading,
+    years[] {
+      _key, year, description,
+      photos[] { _key, asset->{ url, metadata { dimensions } }, hotspot, crop, caption, alt }
+    }
   }
 `
 

@@ -8,6 +8,7 @@ export const couchTo5kPage = defineType({
     { name: 'content', title: 'Content' },
     { name: 'nextCourse', title: 'Next Course' },
     { name: 'meetingPoint', title: 'Meeting Point' },
+    { name: 'graduates', title: 'Graduates' },
   ],
   fields: [
     defineField({
@@ -72,6 +73,36 @@ export const couchTo5kPage = defineType({
       type: 'string',
       group: 'meetingPoint',
       description: 'e.g. Tuesdays at 7pm',
+    }),
+    defineField({
+      name: 'graduatesHeading',
+      title: 'Graduates Heading',
+      type: 'string',
+      group: 'graduates',
+      description: 'e.g. Our latest graduates. Defaults to "Our Latest Graduates"',
+    }),
+    defineField({
+      name: 'graduatesText',
+      title: 'Graduates Text (optional)',
+      type: 'text',
+      rows: 2,
+      group: 'graduates',
+    }),
+    defineField({
+      name: 'graduatesPhotos',
+      title: 'Graduate Photos',
+      type: 'array',
+      group: 'graduates',
+      description: 'A couple of photos showcasing the latest graduates. The section is hidden if empty.',
+      of: [{
+        type: 'image',
+        options: { hotspot: true },
+        fields: [
+          defineField({ name: 'caption', title: 'Caption (optional)', type: 'string' }),
+          defineField({ name: 'alt', title: 'Image description (for accessibility)', type: 'string' }),
+        ],
+      }],
+      validation: (r) => r.max(6),
     }),
   ],
   preview: { prepare: () => ({ title: 'Couch to 5K Page' }) },

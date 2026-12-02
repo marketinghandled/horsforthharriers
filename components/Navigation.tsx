@@ -33,18 +33,25 @@ const navItems = [
   {
     label: 'Races',
     children: [
-      { label: 'Club Championships', href: '/races/championships' },
       { label: 'PECO Cross Country', href: '/races/peco' },
       { label: 'Relays', href: '/races/relays' },
       { label: 'Yorkshire Vets', href: '/races/yorkshire-vets' },
       { label: 'Apperley Bridge Canter (ABC)', href: '/races/abc' },
     ],
   },
+  {
+    label: 'Club Competitions',
+    children: [
+      { label: 'Club Championships', href: '/club-competitions/championships' },
+      { label: 'parkrun League', href: '/club-competitions/parkrun-league' },
+    ],
+  },
   { label: 'Couch to 5K', href: '/couch-to-5k' },
+  { label: 'Gallery', href: '/gallery' },
   { label: 'Contact', href: '/contact' },
 ]
 
-export default function Navigation({ logoUrl }: { logoUrl?: string | null }) {
+export default function Navigation({ logoUrl, horseUrl }: { logoUrl?: string | null; horseUrl?: string | null }) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [openDropdown, setOpenDropdown] = useState<string | null>(null)
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null)
@@ -76,7 +83,15 @@ export default function Navigation({ logoUrl }: { logoUrl?: string | null }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between py-3">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3">
+          <Link href="/" className="flex items-center gap-2 flex-none">
+            <Image
+              src={horseUrl ?? '/harriers-horse.png'}
+              alt=""
+              width={381}
+              height={422}
+              className="h-12 w-auto"
+              priority
+            />
             <Image
               src={logoUrl ?? '/harriers-logo.png'}
               alt="Horsforth Harriers"
@@ -91,20 +106,20 @@ export default function Navigation({ logoUrl }: { logoUrl?: string | null }) {
             {navItems.map((item) => (
               <div
                 key={item.label}
-                className="relative"
+                className={`relative ${item.href === '/' ? 'hidden xl:block' : ''}`}
                 onMouseEnter={() => item.children && handleMouseEnter(item.label)}
                 onMouseLeave={handleMouseLeave}
               >
                 {item.href ? (
                   <Link
                     href={item.href}
-                    className="flex items-center gap-1 px-4 py-5 text-white/80 hover:text-white font-medium text-sm transition-colors border-b-2 border-transparent hover:border-white"
+                    className="flex items-center gap-1 px-2 xl:px-4 py-5 whitespace-nowrap text-white/80 hover:text-white font-medium text-sm transition-colors border-b-2 border-transparent hover:border-white"
                   >
                     {item.label}
                     {item.children && <ChevronDown className="w-3.5 h-3.5 opacity-60" />}
                   </Link>
                 ) : (
-                  <span className="flex items-center gap-1 px-4 py-5 text-white/80 hover:text-white font-medium text-sm cursor-default select-none border-b-2 border-transparent hover:border-white transition-colors">
+                  <span className="flex items-center gap-1 px-2 xl:px-4 py-5 whitespace-nowrap text-white/80 hover:text-white font-medium text-sm cursor-default select-none border-b-2 border-transparent hover:border-white transition-colors">
                     {item.label}
                     {item.children && <ChevronDown className="w-3.5 h-3.5 opacity-60" />}
                   </span>
@@ -131,7 +146,7 @@ export default function Navigation({ logoUrl }: { logoUrl?: string | null }) {
             ))}
             <Link
               href="/how-to-join"
-              className="ml-4 px-5 py-2 bg-white text-brand-blue font-semibold text-sm hover:bg-blue-50 transition-colors"
+              className="ml-2 xl:ml-4 px-4 xl:px-5 py-2 whitespace-nowrap bg-white text-brand-blue font-semibold text-sm hover:bg-blue-50 transition-colors"
             >
               Join Us
             </Link>

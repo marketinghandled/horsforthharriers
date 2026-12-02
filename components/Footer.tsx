@@ -12,9 +12,10 @@ export default async function Footer() {
   ])
 
   const logoUrl = settings?.logo ? urlFor(settings.logo).height(160).url() : '/harriers-logo.png'
+  const horseUrl = settings?.horseLogo ? urlFor(settings.horseLogo).height(160).url() : '/harriers-horse.png'
   const footerDescription = settings?.footerDescription ?? null
   const facebook = contact?.facebook ?? 'https://www.facebook.com/horsforthharriers'
-  const instagram = contact?.instagram ?? null
+  const instagram = contact?.instagram ?? 'https://www.instagram.com/horsforthharriers/'
   const strava = contact?.strava ?? null
 
   return (
@@ -23,20 +24,23 @@ export default async function Footer() {
 
         {/* Mobile: logo + social + flat links */}
         <div className="md:hidden flex flex-col items-center gap-6 pb-8">
-          <Image src={logoUrl} alt="Horsforth Harriers" width={478} height={160} className="h-10 w-auto" />
+          <div className="flex items-center gap-2">
+            <Image src={horseUrl} alt="" width={381} height={422} className="h-10 w-auto" />
+            <Image src={logoUrl} alt="Horsforth Harriers" width={478} height={160} className="h-10 w-auto" />
+          </div>
           <div className="flex gap-3">
-            <a href={facebook} target="_blank" rel="noopener noreferrer"
+            <a href={facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"
               className="p-2 bg-white/20 hover:bg-white/30 transition-colors">
               <Facebook className="w-4 h-4" />
             </a>
             {instagram && (
-              <a href={instagram} target="_blank" rel="noopener noreferrer"
+              <a href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"
                 className="p-2 bg-white/20 hover:bg-white/30 transition-colors">
                 <Instagram className="w-4 h-4" />
               </a>
             )}
             {strava && (
-              <a href={strava} target="_blank" rel="noopener noreferrer"
+              <a href={strava} target="_blank" rel="noopener noreferrer" aria-label="Strava"
                 className="p-2 bg-white/20 hover:bg-white/30 transition-colors">
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169" />
@@ -49,7 +53,10 @@ export default async function Footer() {
               { label: 'About', href: '/about' },
               { label: 'Membership', href: '/membership' },
               { label: 'Sessions', href: '/sessions' },
+              { label: 'Club Championships', href: '/club-competitions/championships' },
+              { label: 'parkrun League', href: '/club-competitions/parkrun-league' },
               { label: 'Couch to 5K', href: '/couch-to-5k' },
+              { label: 'Gallery', href: '/gallery' },
               { label: 'Contact', href: '/contact' },
               { label: 'Privacy Policy', href: '/club-documents/privacy-policy' },
               { label: 'Terms & Conditions', href: '/club-documents/terms-and-conditions' },
@@ -61,26 +68,29 @@ export default async function Footer() {
         </div>
 
         {/* Desktop: full columns */}
-        <div className="hidden md:grid md:grid-cols-4 gap-10">
+        <div className="hidden md:grid md:grid-cols-3 lg:grid-cols-5 gap-10">
           {/* Brand */}
           <div className="flex flex-col items-center gap-4">
-            <Image src={logoUrl} alt="Horsforth Harriers" width={478} height={160} className="h-12 w-auto" />
+            <div className="flex items-center gap-2">
+              <Image src={horseUrl} alt="" width={381} height={422} className="h-12 w-auto" />
+              <Image src={logoUrl} alt="Horsforth Harriers" width={478} height={160} className="h-12 w-auto" />
+            </div>
             {footerDescription && (
               <p className="text-blue-200 text-xs text-center leading-relaxed">{footerDescription}</p>
             )}
             <div className="flex gap-3">
-              <a href={facebook} target="_blank" rel="noopener noreferrer"
+              <a href={facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"
                 className="p-2 bg-white/20 hover:bg-white/30 transition-colors">
                 <Facebook className="w-4 h-4" />
               </a>
               {instagram && (
-                <a href={instagram} target="_blank" rel="noopener noreferrer"
+                <a href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"
                   className="p-2 bg-white/20 hover:bg-white/30 transition-colors">
                   <Instagram className="w-4 h-4" />
                 </a>
               )}
               {strava && (
-                <a href={strava} target="_blank" rel="noopener noreferrer"
+                <a href={strava} target="_blank" rel="noopener noreferrer" aria-label="Strava"
                   className="p-2 bg-white/20 hover:bg-white/30 transition-colors">
                   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169" />
@@ -102,6 +112,7 @@ export default async function Footer() {
                 { label: 'Club Kit', href: '/kit' },
                 { label: 'Club Records', href: '/records' },
                 { label: 'Club Ballot', href: '/ballot' },
+                { label: 'Gallery', href: '/gallery' },
                 { label: 'Contact', href: '/contact' },
               ].map((l) => (
                 <li key={l.label}>
@@ -116,11 +127,25 @@ export default async function Footer() {
             <h3 className="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Races</h3>
             <ul className="space-y-2 text-sm">
               {[
-                { label: 'Club Championships', href: '/races/championships' },
                 { label: 'PECO Cross Country', href: '/races/peco' },
                 { label: 'Relays', href: '/races/relays' },
                 { label: 'Yorkshire Vets', href: '/races/yorkshire-vets' },
                 { label: 'Apperley Bridge Canter', href: '/races/abc' },
+              ].map((l) => (
+                <li key={l.label}>
+                  <Link href={l.href} className="text-blue-200 hover:text-white transition-colors">{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Club Competitions */}
+          <div>
+            <h3 className="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Club Competitions</h3>
+            <ul className="space-y-2 text-sm">
+              {[
+                { label: 'Club Championships', href: '/club-competitions/championships' },
+                { label: 'parkrun League', href: '/club-competitions/parkrun-league' },
               ].map((l) => (
                 <li key={l.label}>
                   <Link href={l.href} className="text-blue-200 hover:text-white transition-colors">{l.label}</Link>
@@ -156,11 +181,9 @@ export default async function Footer() {
             <Link href="/club-documents/terms-and-conditions" className="hover:text-white transition-colors">Terms &amp; Conditions</Link>
             <Link href="/club-documents/health-and-safety" className="hover:text-white transition-colors">Health &amp; Safety</Link>
           </div>
-          <div className="flex items-center gap-4 opacity-50">
-            <Image src="https://www.horsforthharriers.co.uk/wp-content/uploads/2016/03/englandlogo2.png"
-              alt="England Athletics" width={60} height={20} className="h-5 w-auto grayscale" />
-            <Image src="https://www.horsforthharriers.co.uk/wp-content/uploads/2016/03/parkrunlogo.png"
-              alt="parkrun" width={60} height={20} className="h-5 w-auto grayscale" />
+          <div className="flex items-center gap-5 opacity-70">
+            <Image src="/footer-england-athletics.png" alt="England Athletics" width={120} height={40} className="h-7 w-auto" />
+            <Image src="/footer-parkrun-logo.png" alt="parkrun" width={120} height={40} className="h-7 w-auto" />
           </div>
         </div>
 
