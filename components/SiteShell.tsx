@@ -18,10 +18,10 @@ export default function SiteShell({ children, footer, logoUrl, horseUrl }: Props
   }
 
   return (
-    <>
+    <div className="min-h-screen flex flex-col">
       <Navigation logoUrl={logoUrl} horseUrl={horseUrl} />
-      <main>{children}</main>
+      <main className="flex-1">{children}</main>
       {footer}
-    </>
+    </div>
   )
 }
